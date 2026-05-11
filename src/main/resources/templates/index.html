@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Doctor Management</title>
+
+    <style>
+
+        table{
+            width:100%;
+            border-collapse: collapse;
+        }
+
+        th,td{
+            border:1px solid black;
+            padding:10px;
+            text-align:center;
+        }
+
+        img{
+            width:80px;
+            height:80px;
+            border-radius:50%;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h1 th:text="${hospitalName}"></h1>
+
+<a href="/med-manager/doctors/add">Add Doctor</a>
+
+<form action="/med-manager/doctors/search">
+
+    <input type="text" name="phone" placeholder="Search phone">
+
+    <button type="submit">Search</button>
+
+</form>
+
+<table>
+
+    <tr>
+        <th>Avatar</th>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialization</th>
+        <th>Experience</th>
+        <th>Phone</th>
+        <th>Address</th>
+        <th>Working Date</th>
+    </tr>
+
+    <tr th:each="doctor : ${doctors}">
+
+        <td>
+            <img th:src="@{'/images/' + ${doctor.avatar}}">
+        </td>
+
+        <td th:text="${doctor.doctorId}"></td>
+        <td th:text="${doctor.name}"></td>
+        <td th:text="${doctor.specialization}"></td>
+        <td th:text="${doctor.experience}"></td>
+        <td th:text="${doctor.phone}"></td>
+        <td th:text="${doctor.address}"></td>
+        <td th:text="${doctor.workingDate}"></td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>
